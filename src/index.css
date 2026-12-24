@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: #060812;
+  --color-surface: #0d1224;
+  --color-surface-elevated: #121830;
+}
+
+@layer base {
+  html {
+    background-color: #060812;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+/* Subtle atmospheric purple & blue background gradients */
+.hero-atmosphere {
+  background:
+    radial-gradient(65% 55% at 18% 12%, rgba(99, 102, 241, 0.22) 0%, rgba(99, 102, 241, 0) 68%),
+    radial-gradient(50% 48% at 86% 24%, rgba(139, 92, 246, 0.2) 0%, rgba(139, 92, 246, 0) 70%),
+    radial-gradient(45% 40% at 52% 90%, rgba(37, 99, 235, 0.14) 0%, rgba(37, 99, 235, 0) 72%);
+}
+
+.section-atmosphere {
+  background:
+    radial-gradient(55% 45% at 80% 10%, rgba(79, 70, 229, 0.14) 0%, rgba(79, 70, 229, 0) 70%),
+    radial-gradient(45% 45% at 15% 85%, rgba(124, 58, 237, 0.12) 0%, rgba(124, 58, 237, 0) 70%);
+}
+
+/* Compositor-only reveal animation respecting reduced motion */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .reveal-section {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

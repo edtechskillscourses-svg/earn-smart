@@ -1,0 +1,6 @@
+{
+  "name": "Earn Smart",
+  "description": "A clear, practical guide explaining legitimate online earning methods, required skills, and step-by-step beginner roadmaps with zero hype.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
