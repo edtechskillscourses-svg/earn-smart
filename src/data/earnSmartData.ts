@@ -1,3 +1,7 @@
+import digitalSkillsStudio from '../assets/images/digital_skills_studio_1798104650640.jpg';
+import guidePlanningDesk from '../assets/images/guide_planning_desk_1798104649681.jpg';
+import heroCreatorWorkspace from '../assets/images/hero_creator_workspace_1798104650234.jpg';
+
 export type MethodCategory = 'all' | 'services' | 'content' | 'assets';
 
 export type StrengthKey = 'writing' | 'visual' | 'technical';
@@ -43,9 +47,9 @@ export interface FaqItem {
   answer: string;
 }
 
-export const HERO_IMAGE = '/src/assets/images/hero_creator_workspace_1798104650234.jpg';
-export const STUDIO_IMAGE = '/src/assets/images/digital_skills_studio_1798104650640.jpg';
-export const GUIDE_IMAGE = '/src/assets/images/guide_planning_desk_1798104649681.jpg';
+export const HERO_IMAGE = heroCreatorWorkspace;
+export const STUDIO_IMAGE = digitalSkillsStudio;
+export const GUIDE_IMAGE = guidePlanningDesk;
 
 export const OVERVIEW_METRICS = [
   { label: 'Legitimate paths covered', value: '6 Methods' },
